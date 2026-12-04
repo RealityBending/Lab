@@ -109,12 +109,22 @@ overrun does not tie up colleagues' allowance.
 
 1. Measured runtime comfortably < 2 h → `short`; < 8 h → `general` (400 CPUs).
 2. Longer, or unmeasured and possibly longer → `long` (8 days, 140 CPUs).
-3. `long` full, or the job must run alongside another project's arrays →
-   `sussexneuro` (check the pool first; [artemis.md#sussexneuro](artemis.md#sussexneuro)).
+3. `long` full, or the job must run alongside another project's arrays → a
+   second allowance:
+   - `verylong` when the job fits in 70 CPUs: your own quota, at `long`'s
+     priority (a 4 × 16-CPU array fits);
+   - otherwise, or when the cluster is busy and priority matters,
+     `sussexneuro` (check the pool first; [artemis.md#sussexneuro](artemis.md#sussexneuro)).
 4. Pending with `QOSMaxCpuPerUserLimit` everywhere → you are at the account's
    550 CPUs; switching partition will not help. Wait, or use a second account.
 
-`verylong` (30 days, 70 CPUs) is almost never worth it.
+`verylong` (30 days, 70 CPUs) is never worth it *instead of* `long`: half the
+CPUs at the same priority. Its worth is *beside* `long`, as a cap of its own
+([artemis.md#quotas](artemis.md#quotas)). The exception is a run that needs
+more than 8 days. Stan cannot checkpoint, so a task that hits `long`'s wall
+saves nothing however far it got: put it on `verylong` or `sussexneuro` from
+the start, with an explicit `--time`. Four IllusionGameComputational LNR-6
+shards were lost this way on 2026-10-24, 72-96% done after 8 days each.
 
 ## Submitting
 

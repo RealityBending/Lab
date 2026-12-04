@@ -80,14 +80,14 @@ Scratch is the same. Hand files over instead
 
 ## Partitions
 
-Verified with `sacctmgr` / `scontrol`, 2026-09-17 → 2026-09-22.
+Verified with `sacctmgr` / `scontrol`, 2026-09-17 → 2026-09-22. The `long`, `verylong` and `sussexneuro` walls, caps and node lists were re-checked 2026-11-06: all three span the same 17 nodes, rtx-00-02 included.
 
 | partition | max wall | max CPUs per user | max RAM per user | notes |
 | --- | --- | --- | --- | --- |
 | `short` | 2 h | 550 | 3.6 TB | smoke tests, installs |
 | `general` (default) | 8 h | 400 | 2.7 TB | the workhorse |
 | `long` | 8 days | **140** | 900 GB | the cap bites fast: 8 × 16-CPU tasks |
-| `verylong` | 30 days | 70 | 900 GB | rarely worth it: half of `long`'s CPUs |
+| `verylong` | 30 days | 70 | 900 GB | a second allowance *beside* `long`, at its priority; no use *instead of* it ([quotas](#quotas)) |
 | `gpu` | 3 days | 300 | 2.1 TB | GPU jobs only, by policy |
 | `sussexneuro` | 60 days | *group pool*: 256 CPUs / 1 TB / 4 GPUs | | [see below](#sussexneuro) |
 
@@ -120,6 +120,15 @@ Consequences:
   the **sum across partitions reaches 550**. On 2026-09-22 the account held
   `general 400 + long 128 + sussexneuro 64 = 592` and nothing else would start
   anywhere; switching partition was the wrong lever.
+- **`verylong` is a second allowance of your own.** Its 70 CPUs come on top
+  of `long`'s 140, on the same nodes and at the same priority
+  (`PriorityJobFactor` 10000 and QoS priority 1000 on both; verified
+  2026-11-03). A 4 × 16-CPU array fits. On 2026-11-03 IllusionGameComputational
+  held 128 of `long`'s 140, and IllusionGameSelfAssociation's 64-CPU
+  production fit went to `verylong` and started at once. It is no replacement
+  for `long`: half the CPUs. Its 30 days matter only to a run that needs more
+  than `long`'s 8: Stan cannot checkpoint, so such a run must start here or on
+  `sussexneuro` ([jobs.md](jobs.md)).
 - `QOSMaxCpuPerUserLimit` in `squeue` names no QoS, so it reads the same for
   a partition cap and the account cap. Tell them apart by summing your running
   CPUs (command below): under 550 it is the partition; at or over, `normal`.
@@ -153,8 +162,8 @@ The departmental partition. Verified 2026-09-22 (and the
 - `PreemptMode=GANG,SUSPEND` looks alarming but does not bite: every partition
   is `PriorityTier=1` under `preempt/partition_prio`, so nothing preempts.
 
-Etiquette: use our own `general`/`long` quotas first; reach for `sussexneuro`
-when they are full or a job must run alongside another project's, and say in
+Etiquette: use our own `general`/`long`/`verylong` quotas first; reach for
+`sussexneuro` when they are full or a job must run alongside another project's, and say in
 the project log that you did.
 
 ## Scheduling and priority

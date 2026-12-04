@@ -30,8 +30,13 @@ example written out in full is the Abyss Test's (TestYourself, experiment 2102, 
    | Ethics Approval Code     | 50                     | The study's page                                                         |
    | Study URL                | 200                    | Given to a participant only once they have signed up                     |
 
-   Credits follow the scheme's conversion, which is 2 credits for a 30-minute study. The age restriction (Yes, 18 to
-   99) enforces the usual "18 or over" off the date of birth participants give SONA.
+   Credits follow the scheme's conversion, which is 2 credits for a 30-minute study.
+
+   **Leave the age restriction off (No), even when the study has an age requirement.** SONA checks it against the date
+   of birth participants give it, and many students never enter one: SONA then hides every age-restricted study from
+   them, so a restriction silently shuts out a large part of the pool (found December 2026). State the age criterion
+   (e.g. "You must be 18 or over") in the Detailed Description and the Eligibility Requirements instead, and check it
+   in the study itself.
 3. **Online External studies.** Put `%SURVEY_CODE%` in the Study URL (e.g. `…/?pid=%SURVEY_CODE%&source=SONA`): SONA
    replaces it with the participant's code, and answer Yes to identifying participants by a random code only. Once the
    study is saved, its page shows two **completion URLs** carrying that code: the client-side one, opened by the
@@ -75,10 +80,13 @@ So:
   is spaced. The next `! ` added wins, and so on.
 - **A name that opens with a tag sinks** below everything starting with a bracket, an asterisk or "£". Anything put in
   front to lift it goes before the tags.
-- **A leading `&nbsp;`, typed as those six characters, beats every `!`.** SONA stores it as a non-breaking space,
-  which sorts as whitespace, before `!`. The other ways in fail: a non-breaking space pasted as the character itself
-  is stripped on saving (a plain space surely is too), and `\` and `~` are kept but sort after `!` (and before the
-  tags).
+- **A leading `&nbsp;`, typed as those six characters, beats every `!` in My Studies, and only there.** SONA stores
+  it as a non-breaking space, which sorts as whitespace, before `!`. **All Studies**, the list of the whole pool,
+  strips it before it shows or sorts the name, so there the name sorts by whatever comes after it (checked 28 October
+  2026: the Abyss Test, `&nbsp;<b>…`, first in My Studies and 42nd of 105 in All Studies, among the names opening
+  with a tag). To lead All Studies, a name has to win on its first visible character, which is the `! ! ! !` race
+  above. The other ways in fail: a non-breaking space pasted as the character itself is stripped on saving (a plain
+  space surely is too), and `\` and `~` are kept but sort after `!` (and before the tags).
 - **The `&nbsp;` is lost on the next edit.** The edit form shows it as the character, which saving then strips: saving
   the form once without changing anything dropped it (checked). So **type `&nbsp;` again every time the study is
   changed**, and check in My Studies that it still sorts first. It also takes 6 of the 100 characters.

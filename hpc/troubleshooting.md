@@ -23,6 +23,7 @@ on Artemis. Add new ones in the same shape, with the date.
 | results look like an old model / wrong data | [Stale outputs adopted](#stale-outputs-adopted) |
 | local `.rds` truncated, `ftruncate ... Permission denied` | [Truncated pulls](#truncated-pulls) |
 | no new iteration lines for hours | [Looks hung](#looks-hung) |
+| `scancel --name=a,b` says nothing wrong, but the jobs keep running | [Cancel by name matched nothing](#cancel-by-name-matched-nothing) |
 
 ---
 
@@ -182,3 +183,10 @@ directories; push data first ([jobs.md#resuming-and-stale-outputs](jobs.md#resum
 **Cause**: usually nothing — cmdstanr's console refresh is sparse, and full
 data warmup can take many hours before the next line. **Check**: `TIME`
 climbing in `squeue` and the task not requeued. Only then read the full log.
+
+### Cancel by name matched nothing
+
+**Cause**: `scancel --name` takes one job name, not a list: `--name=a,b` matches
+no job, and still exits 0 (Slurm 23.11.10, 2026-11-02).
+**Fix**: cancel by id, e.g. `scancel $(squeue -u $USER -h -o '%i %j' | awk '$2 ~ /^ceeg_/ {print $1}')`,
+then check that `squeue` no longer lists them.
